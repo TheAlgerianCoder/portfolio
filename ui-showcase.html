@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React Native UI Showcase | Hassounat Akram</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* UI Showcase Page Styles */
+    .showcase-container {
+      min-height: 100vh;
+      background: var(--bg-primary);
+      padding: 100px 24px 60px;
+    }
+
+    .showcase-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--gradient-primary);
+      color: white;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      margin-bottom: 30px;
+      transition: var(--transition);
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5);
+    }
+
+    .page-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+
+    .page-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .images-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .image-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .image-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-glow);
+      border-color: var(--accent-primary);
+    }
+
+    .image-card img {
+        width: 100%;
+        height: 400px;
+        object-fit: contain; /* Changed from 'cover' to 'contain' */
+        background: var(--bg-secondary); /* Add background for empty space */
+        padding: 10px; /* Add some padding */
+        display: block;
+        }
+    .image-info {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .image-number {
+      color: var(--accent-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .image-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .images-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .image-card img {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">HA</a>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html#home" class="nav-link">Accueil</a></li>
+        <li><a href="index.html#about" class="nav-link">À propos</a></li>
+        <li><a href="index.html#projects" class="nav-link">Projets</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- UI Showcase Content -->
+  <div class="showcase-container">
+    <div class="container">
+      <a href="index.html#projects" class="back-btn">← Retour aux projets</a>
+      
+      <div class="showcase-header">
+        <h1 class="page-title">React Native UI</h1>
+        <p class="page-subtitle">
+          Collection d'interfaces mobiles modernes créées avec React Native et Expo. 
+          Chaque écrans a été conçu pour démontrer mes compétences en design mobile et développement d'applications.
+        </p>
+      </div>
+
+      <div class="images-grid">
+        <div class="image-card">
+          <img src="pictures/1.png" alt="UI Screen 1 - Dashboard Design">
+          <div class="image-info">
+            <div class="image-number">Écran 1</div>
+            <p class="image-desc">Dashboard principal avec statistiques et navigation intuitive</p>
+          </div>
+        </div>
+
+        <div class="image-card">
+          <img src="pictures/2.png" alt="UI Screen 2 - Profile Interface">
+          <div class="image-info">
+            <div class="image-number">Écran 2</div>
+            <p class="image-desc">Interface "Workouts" (Entraînements) de l'application. Cette page est l'endroit où l'utilisateur sélectionne son programme d'exercices pour la journée.</p>
+          </div>
+        </div>
+
+        <div class="image-card">
+          <img src="pictures/3.png" alt="UI Screen 3 - Settings Panel">
+          <div class="image-info">
+            <div class="image-number">Écran 3</div>
+            <p class="image-desc">Le tableau de bord d'une application mobile de suivi de fitness (Fitness Tracker Dashboard).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
